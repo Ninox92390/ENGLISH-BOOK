@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Cours d’anglais interactif – Version complète</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef4ff;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #003e8a;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.box {
+    background: white;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    background: #0057d8;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+button:hover {
+    background: #003e8a;
+}
+
+input {
+    padding: 5px;
+    margin: 5px;
+}
+
+.correct { color: green; font-weight: bold; }
+.wrong { color: red; font-weight: bold; }
+
+h2 { color: #003e8a; }
+
+#progressBar {
+    width: 90%;
+    height: 20px;
+    background: #d0d7e3;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+#progress {
+    height: 20px;
+    background: #4caf50;
+    width: 0%;
+    border-radius: 10px;
+}
+
+.levelLocked {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+#trophyGlobal {
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    margin: 20px;
+    display: none;
+    text-align: center;
+    font-size: 22px;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>🌟 Cours d’anglais – Version interactive complète</h1>
+<p>Niveaux – Points – Audio – Images – Trophées</p>
+</header>
+
+<div id="progressBar"><div id="progress"></div></div>
+
+<div class="box">
+<h2>⭐ Points totaux : <span id="totalPoints">0</span></h2>
+<p>Gagne des points pour débloquer les niveaux !</p>
+</div>
+
+
+<!-- ========================================================= -->
+<!-- ===================== NIVEAU 1 ========================== -->
+<!-- ========================================================= -->
+
+<div class="box" id="level1">
+<h2>🎚️ Niveau 1 – Bases + Audio</h2>
+
+<p>Clique sur un mot pour l’entendre :</p>
+
+<button onclick="playAudio('hello')">🔊 Hello</button>
+<button onclick="playAudio('name')">🔊 Name</button>
+<button onclick="playAudio('dog')">🔊 Dog</button>
+<button onclick="playAudio('music')">🔊 Music</button>
+
+<audio id="audio-hello" src="https://upload.wikimedia.org/wikipedia/commons/5/59/En-us-hello.ogg"></audio>
+<audio id="audio-name" src="https://upload.wikimedia.org/wikipedia/commons/1/19/En-us-name.ogg"></audio>
+<audio id="audio-dog" src="https://upload.wikimedia.org/wikipedia/commons/2/22/En-us-dog.ogg"></audio>
+<audio id="audio-music" src="https://upload.wikimedia.org/wikipedia/commons/d/d1/En-us-music.ogg"></audio>
+
+<script>
+function playAudio(id) {
+    document.getElementById("audio-" + id).play();
+}
+</script>
+
+<h3>Mini-jeu – Complète :</h3>
+
+<p>Hello = <input id="l1q1"></p>
+<p>My n___ is John = <input id="l1q2"></p>
+<p>I a_ 11 y_____ o__ = <input id="l1q3"></p>
+
+<button onclick="checkLevel1()">Valider niveau 1</button>
+<p id="resultL1"></p>
+</div>
+
+<script>
+let totalPoints = 0;
+let level1Done = false;
+let level2Done = false;
+let level3Done = false;
+let level4Done = false;
+
+function updateProgress() {
+    let completed = 0;
+    if (level1Done) completed++;
+    if (level2Done) completed++;
+    if (level3Done) completed++;
+    if (level4Done) completed++;
+    document.getElementById("progress").style.width = (completed * 25) + "%";
+}
+
+function checkLevel1() {
+    let r1 = document.getElementById("l1q1").value.toLowerCase();
+    let r2 = document.getElementById("l1q2").value.toLowerCase();
+    let r3 = document.getElementById("l1q3").value.toLowerCase();
+
+    let score = 0;
+    if (r1 === "hello") score++;
+    if (r2 === "name") score++;
+    if (r3.includes("11") && r3.includes("years")) score++;
+
+    document.getElementById("resultL1").innerHTML = 
+        "Score : " + score + "/3";
+
+    if (!level1Done && score >= 2) {
+        level1Done = true;
+        totalPoints += score * 20;
+        document.getElementById("totalPoints").textContent = totalPoints;
+        unlockLevel(2);
+    }
+    updateProgress();
+}
+</script>
+
+
+<!-- ========================================================= -->
+<!-- ===================== NIVEAU 2 ========================== -->
+<!-- ========================================================= -->
+
+<div class="box levelLocked" id="level2">
+<h2>🎚️ Niveau 2 – Images + Quiz</h2>
+
+<p><strong>Associe les mots aux images :</strong></p>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/32/House-icon.png" width="80">
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Dog_silhouette.svg" width="80">
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Books_Flat_Icon.svg" width="80">
+
+<p>
+House = <input id="img1">
+Dog = <input id="img2">
+Book = <input id="img3">
+</p>
+
+<h3>Mini-quiz (5 questions)</h3>
+
+<p>1. Bonjour = <input id="q21"></p>
+<p>2. Je m’appelle = <input id="q22"></p>
+<p>3. J’aime = <input id="q23"></p>
+<p>4. Dog = <input id="q24"></p>
+<p>5. House = <input id="q25"></p>
+
+<button onclick="checkLevel2()">Valider niveau 2</button>
+<p id="resultL2"></p>
+</div>
+
+<script>
+function checkLevel2() {
+    let s = 0;
+
+    if (document.getElementById("img1").value.toLowerCase() === "house") s++;
+    if (document.getElementById("img2").value.toLowerCase() === "dog") s++;
+    if (document.getElementById("img3").value.toLowerCase() === "book") s++;
+
+    if (document.getElementById("q21").value.toLowerCase() === "hello") s++;
+    if (document.getElementById("q22").value.toLowerCase() === "my name is") s++;
+    if (document.getElementById("q23").value.toLowerCase() === "i like") s++;
+    if (document.getElementById("q24").value.toLowerCase() === "chien") s++;
+    if (document.getElementById("q25").value.toLowerCase() === "maison") s++;
+
+    document.getElementById("resultL2").innerHTML = "Score : " + s + "/8";
+
+    if (!level2Done && s >= 5) {
+        level2Done = true;
+        totalPoints += s * 15;
+        document.getElementById("totalPoints").textContent = totalPoints;
+        unlockLevel(3);
+    }
+    updateProgress();
+}
+</script>
+
+
+<!-- ========================================================= -->
+<!-- ===================== NIVEAU 3 ========================== -->
+<!-- ========================================================= -->
+
+<div class="box levelLocked" id="level3">
+<h2>🎚️ Niveau 3 – Traductions + Audio</h2>
+
+<p>Traduire en anglais :</p>
+
+<p>1. J’aime la musique = <input id="t31"></p>
+<p>2. Bonjour = <input id="t32"></p>
+<p>3. Je n’aime pas le chien = <input id="t33"></p>
+
+<button onclick="checkLevel3()">Valider niveau 3</button>
+<p id="resultL3"></p>
+</div>
+
+<script>
+function checkLevel3() {
+    let s = 0;
+
+    if (document.getElementById("t31").value.toLowerCase() === "i like music") s++;
+    if (document.getElementById("t32").value.toLowerCase() === "hello") s++;
+    if (document.getElementById("t33").value.toLowerCase() === "i don't like the dog" ||
+        document.getElementById("t33").value.toLowerCase() === "i dont like the dog") s++;
+
+    document.getElementById("resultL3").innerHTML = "Score : " + s + "/3";
+
+    if (!level3Done && s >= 2) {
+        level3Done = true;
+        totalPoints += s * 30;
+        document.getElementById("totalPoints").textContent = totalPoints;
+        unlockLevel(4);
+    }
+    updateProgress();
+}
+</script>
+
+
+<!-- ========================================================= -->
+<!-- ===================== NIVEAU 4 ========================== -->
+<!-- ========================================================= -->
+
+<div class="box levelLocked" id="level4">
+<h2>🎚️ Niveau 4 – Test final</h2>
+
+<p>Complète les phrases :</p>
+
+<p>1. My name ___ John. <input id="f41"></p>
+<p>2. I ___ 11 years old. <input id="f42"></p>
+<p>3. I like ___ . <input id="f43"></p>
+
+<button onclick="checkLevel4()">Valider niveau 4</button>
+<p id="resultL4"></p>
+</div>
+
+<script>
+function checkLevel4() {
+    let s = 0;
+
+    if (document.getElementById("f41").value.toLowerCase() === "is") s++;
+    if (document.getElementById("f42").value.toLowerCase() === "am") s++;
+    if (document.getElementById("f43").value.length > 0) s++;
+
+    document.getElementById("resultL4").innerHTML = "Score : " + s + "/3";
+
+    if (!level4Done && s >= 2) {
+        level4Done = true;
+        totalPoints += s * 40;
+        document.getElementById("totalPoints").textContent = totalPoints;
+        showTrophy();
+    }
+    updateProgress();
+}
+</script>
+
+
+<!-- ========================================================= -->
+<!-- ===================== TROPHÉES ========================== -->
+<!-- ========================================================= -->
+
+<div id="trophyGlobal"></div>
+
+<script>
+function unlockLevel(level) {
+    document.getElementById("level" + level).classList.remove("levelLocked");
+}
+
+function showTrophy() {
+    let box = document.getElementById("trophyGlobal");
+    box.style.display = "block";
+
+    if (totalPoints >= 250) {
+        box.style.background = "#4bd684";
+        box.innerHTML = "💎 Trophée DIAMANT – Excellent !";
+    } else if (totalPoints >= 180) {
+        box.style.background = "#ffd700";
+        box.innerHTML = "🥇 Trophée OR – Bravo !";
+    } else if (totalPoints >= 120) {
+        box.style.background = "#c0c0c0";
+        box.innerHTML = "🥈 Trophée ARGENT – Très bien !";
+    } else if (totalPoints >= 60) {
+        box.style.background = "#cd7f32";
+        box.innerHTML = "🥉 Trophée BRONZE – Continue !";
+    } else {
+        box.innerHTML = "📘 Continue pour obtenir un trophée !";
+    }
+}
+</script>
+
+</body>
+</html>
